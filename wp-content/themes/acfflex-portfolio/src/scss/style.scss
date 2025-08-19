@@ -1,0 +1,47 @@
+/* -------- 1) ALL @use IMPORTS FIRST (order matters) -------- */
+@use 'abstracts/variables' as *;
+@use 'abstracts/utilities' as u;
+
+
+/* modules that output CSS */
+@use 'modules/hero';
+@use 'modules/text-block';
+@use 'modules/gallery';
+@use 'modules/cta';
+@use 'modules/moodboard';
+@use 'modules/nav';
+
+
+/* -------- 2) BASE + UTILITIES -------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: $ink; line-height: 1.6; }
+.container { max-width: var(--container); margin-inline: auto; padding-inline: $space-2; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 1.25rem;
+  border-radius: $radius;
+  font-weight: 700;
+  letter-spacing: .2px;
+  border: 2px solid transparent;
+  transition: transform .2s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  will-change: transform, box-shadow;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, $brand 0%, $accent 100%);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+.btn--primary:hover { transform: translateY(-2px); }
+
+.btn--arrow::after {
+  content: '→';
+  transition: transform .2s ease, opacity .2s ease;
+  opacity: .9;
+}
+.btn--arrow:hover::after { transform: translateX(4px); opacity: 1; }
+
+

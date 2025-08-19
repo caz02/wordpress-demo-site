@@ -1,0 +1,141 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/utilities' as u;
+
+/* Tumblr-style moodboard page */
+.mood {
+  background: #3a3a3a;
+  min-height: 100vh;
+  padding-bottom: $space-5;
+
+  /* sticky header with title + tiny nav */
+  .mood__header {
+    position: sticky; top: 0; z-index: 5;
+    display: grid; place-items: center;
+    padding: .85rem 1rem;
+    background: rgba(58,58,58,.85);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .mood__title {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #fff;
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  }
+  .mood__nav {
+    margin-top: .35rem;
+    display: flex; gap: .65rem; align-items: center;
+    a, span { color: #c9c9c9; font-size: .9rem; text-decoration: none; }
+    a:hover { color: #fff; text-decoration: underline; }
+  }
+
+  /* centered content width */
+  .mood__wrap { width: min(1200px, 92vw); margin-inline: auto; padding-top: $space-4; }
+
+  /* Masonry via CSS columns */
+.mood__grid {
+  column-count: 3; // desktop default
+  column-gap: 22px;
+
+  @media (max-width: 900px) { column-count: 2; }
+  @media (max-width: 560px) { column-count: 1; }
+}
+
+
+  /* Card with thick dark border + inner white frame */
+  .mood__post {
+    break-inside: avoid;
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 22px;
+    border: 6px solid #1e1e1e;
+    border-radius: 8px;
+    background: #1e1e1e;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+  }
+
+  .mood__frame {
+    display: block;
+    background: #eee;
+    border: 1px solid #d8d8d8;
+    margin: 14px;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .22s ease, filter .22s ease;
+    img { width: 100%; height: auto; display: block; }
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.22);
+      filter: saturate(1.03);
+    }
+  }
+
+  .mood__meta {
+    display: flex; justify-content: flex-end;
+    color: #bcbcbc; font-size: .8rem;
+    padding: 6px 12px 12px;
+  }
+  .mood__count::after { content: ' notes'; opacity: .8; }
+}
+
+/* --- Hover zoom icon on each tile --- */
+.mood {
+  .mood__post { position: relative; }
+
+  /* create a circular zoom button with a unicode icon */
+  .mood__frame {
+    position: relative;
+
+    &::before {
+      content: '🔍';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      color: #fff;
+      background: rgba(0,0,0,.0);
+      opacity: 0;
+      transition: opacity .2s ease, background .2s ease;
+    }
+
+    &:hover::before {
+      background: rgba(0,0,0,.25);
+      opacity: 1;
+    }
+  }
+}
+
+/* --- Lightbox overlay --- */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(10,10,10,.92);
+  display: none;             /* closed by default */
+  place-items: center;
+  z-index: 1000;
+  padding: 4vh 4vw;
+  cursor: zoom-out;
+
+  &.is-open { display: grid; }
+
+  img {
+    max-width: 92vw;
+    max-height: 92vh;
+    width: auto; height: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    border-radius: 8px;
+  }
+
+  .lightbox__close {
+    position: absolute; top: 14px; right: 14px;
+    width: 40px; height: 40px;
+    border: 0; border-radius: 50%;
+    background: rgba(255,255,255,.15);
+    color: #fff; font-size: 24px; line-height: 1;
+    display: grid; place-items: center;
+    cursor: pointer;
+  }
+  .lightbox__close:hover { background: rgba(255,255,255,.25); }
+}

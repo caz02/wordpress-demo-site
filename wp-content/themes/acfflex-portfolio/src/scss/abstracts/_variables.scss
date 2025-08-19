@@ -1,0 +1,20 @@
+/* Design tokens */
+$container: 1100px;
+
+$space-1: .5rem;
+$space-2: 1rem;
+$space-3: 1.5rem;
+$space-4: 2rem;
+$space-5: 3rem;
+
+$radius: .5rem;
+
+$brand:  #0f5132;   /* deep green */
+$accent: #10b981;   /* teal/green accent */
+$ink:    #111;
+$muted:  #6b7280;   /* gray-500 */
+
+$shadow: 0 10px 30px rgba(0,0,0,.08);  /* <-- add this */
+
+/* optional CSS var */
+:root { --container: #{$container}; }

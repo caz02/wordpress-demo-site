@@ -1,0 +1,21 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/utilities' as u;
+
+.module-cta {
+  @include u.section;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(1200px 50% at 50% 0%, rgba(255,255,255,.08), transparent 60%),
+    /* replace darken() with color.adjust() */
+    linear-gradient(135deg, $brand 0%, color.adjust($brand, $lightness: -6%) 100%);
+
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+
+  .btn { margin-top: .5rem; }
+}

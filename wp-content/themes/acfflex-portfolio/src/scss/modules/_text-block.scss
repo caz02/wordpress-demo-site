@@ -1,0 +1,27 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/utilities' as u;
+
+.module-text-block {
+  @include u.section;
+
+  .container { max-width: 70ch; }
+
+  h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    position: relative;
+    display: inline-block;
+    /* animated underline */
+    padding-left: 25%;
+  }
+  h2:hover { background-size: 100% 6px; }
+
+  /* make first paragraph a lead */
+  .copy > p:first-child {
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    color: $ink;
+  }
+
+  /* nicer list spacing if you use bullets */
+  .copy ul { margin: .75rem 0 0 1.2rem; }
+  .copy li { margin: .35rem 0; }
+}

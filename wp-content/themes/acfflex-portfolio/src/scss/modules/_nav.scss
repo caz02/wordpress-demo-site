@@ -1,0 +1,62 @@
+.site-header {
+  background: #111;
+  padding: 0.5rem 0;
+}
+
+.nav {
+    max-width: 800px;
+    margin: 0 auto;
+    
+  .nav__list {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    
+  }
+
+  a {
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    transition: background .2s, color .2s;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: #fff;
+    color: #111;
+  }
+
+  /* highlight current page */
+  .current-menu-item > a,
+  .current_page_item > a {
+    background: #0f5132;
+    color: #fff;
+  }
+}
+
+a {
+  position: relative;
+  padding: 0.5rem;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: #0f5132;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .25s ease;
+}
+
+a:hover::after {
+  transform: scaleX(1);
+}
